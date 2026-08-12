@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>Train Math</title>
 <style>
   :root {
@@ -31,6 +31,7 @@
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    -webkit-user-select: none;
   }
 
   html, body {
@@ -62,8 +63,8 @@
     max-height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: 12px 16px 18px;
-    gap: 10px;
+    padding: 10px 14px 14px;
+    gap: 8px;
     position: relative;
   }
 
@@ -71,7 +72,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-shrink: 0;
   }
 
@@ -79,33 +80,59 @@
     background: var(--panel);
     border: 3px solid var(--panel-border);
     border-radius: 999px;
-    padding: 8px 16px;
+    padding: 7px 14px;
     font-size: 1.15rem;
     font-weight: 800;
     box-shadow: var(--soft-shadow);
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-width: 72px;
+    gap: 6px;
+    min-width: 68px;
     justify-content: center;
   }
 
-  .badge .icon { font-size: 1.4rem; line-height: 1; }
+  .badge .icon { font-size: 1.35rem; line-height: 1; }
 
-  .title {
-    font-size: clamp(1.15rem, 4vw, 1.55rem);
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 3px solid var(--panel-border);
+    background: var(--panel);
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--soft-shadow);
+    padding: 0;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+
+  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn.off { opacity: 0.45; filter: grayscale(0.6); }
+
+  .title-mini {
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
     font-weight: 900;
     color: #fff;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-    letter-spacing: 0.4px;
   }
 
   .scene {
     flex: 1 1 auto;
-    min-height: 190px;
+    min-height: 200px;
     position: relative;
     border-radius: var(--radius);
-    background: linear-gradient(180deg, #9fd4f0 0%, #dff4ff 68%, #b6e08f 68%, #8fcf5a 100%);
+    background: linear-gradient(180deg, #9fd4f0 0%, #dff4ff 62%, #b6e08f 62%, #8fcf5a 100%);
     border: 4px solid #fff;
     box-shadow: var(--soft-shadow);
     overflow: hidden;
@@ -113,10 +140,10 @@
 
   .sun {
     position: absolute;
-    top: 14px;
-    right: 20px;
-    width: 52px;
-    height: 52px;
+    top: 12px;
+    right: 18px;
+    width: 48px;
+    height: 48px;
     background: radial-gradient(circle at 35% 35%, #fff59d, #ffd54f);
     border-radius: 50%;
     box-shadow: 0 0 0 10px rgba(255, 213, 79, 0.28);
@@ -134,25 +161,24 @@
     background: #fff;
     border-radius: 50%;
   }
-  .cloud.c1 { width: 72px; height: 28px; top: 20%; left: 10%; animation: drift 18s linear infinite; }
+  .cloud.c1 { width: 72px; height: 28px; top: 18%; left: 8%; animation: drift 18s linear infinite; }
   .cloud.c1::before { width: 30px; height: 30px; top: -16px; left: 10px; }
   .cloud.c1::after { width: 36px; height: 36px; top: -20px; left: 28px; }
-  .cloud.c2 { width: 96px; height: 34px; top: 12%; right: 14%; animation: drift 24s linear infinite reverse; }
-  .cloud.c2::before { width: 38px; height: 38px; top: -18px; left: 14px; }
-  .cloud.c2::after { width: 44px; height: 44px; top: -24px; left: 40px; }
+  .cloud.c2 { width: 90px; height: 32px; top: 10%; right: 12%; animation: drift 24s linear infinite reverse; }
+  .cloud.c2::before { width: 36px; height: 36px; top: -18px; left: 14px; }
+  .cloud.c2::after { width: 42px; height: 42px; top: -22px; left: 38px; }
 
   @keyframes drift {
-    0% { transform: translateX(0); }
+    0%, 100% { transform: translateX(0); }
     50% { transform: translateX(18px); }
-    100% { transform: translateX(0); }
   }
 
   .hills {
     position: absolute;
     left: -5%;
     right: -5%;
-    bottom: 32%;
-    height: 40%;
+    bottom: 30%;
+    height: 38%;
     background:
       radial-gradient(ellipse 45% 80% at 20% 100%, #8fd46a 0%, transparent 70%),
       radial-gradient(ellipse 50% 90% at 70% 100%, #7ec850 0%, transparent 70%);
@@ -162,24 +188,23 @@
 
   .station-sign {
     position: absolute;
-    bottom: 44%;
+    bottom: 46%;
     left: 50%;
     transform: translateX(-50%);
     background: #fff;
     border: 4px solid #e74c3c;
-    border-radius: 16px;
-    padding: 6px 18px;
+    border-radius: 14px;
+    padding: 4px 14px;
     font-weight: 900;
-    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
     color: #e74c3c;
     box-shadow: 0 4px 0 #c0392b;
     z-index: 2;
-    white-space: nowrap;
   }
 
   .station-pole {
     position: absolute;
-    bottom: 30%;
+    bottom: 32%;
     left: 50%;
     transform: translateX(-50%);
     width: 8px;
@@ -191,7 +216,7 @@
 
   .platform {
     position: absolute;
-    bottom: 26%;
+    bottom: 28%;
     left: 50%;
     transform: translateX(-50%);
     width: min(56%, 220px);
@@ -204,7 +229,7 @@
 
   .tracks {
     position: absolute;
-    bottom: 16%;
+    bottom: 14%;
     left: 0;
     right: 0;
     height: 12px;
@@ -228,10 +253,58 @@
   .tracks::before { top: -7px; }
   .tracks::after { bottom: -7px; }
 
+  /* Basket / pile */
+  .basket {
+    position: absolute;
+    left: 8px;
+    bottom: 18%;
+    width: clamp(72px, 18vw, 110px);
+    z-index: 5;
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .basket-bowl {
+    width: 100%;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,0.2));
+  }
+
+  .basket-apples {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 8%;
+    bottom: 38%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    justify-content: center;
+    gap: 3px;
+    pointer-events: none;
+  }
+
+  .basket.hint {
+    animation: basketHint 1.2s ease-in-out infinite;
+  }
+
+  @keyframes basketHint {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .basket.pulse {
+    animation: basketPulse 0.35s ease;
+  }
+
+  @keyframes basketPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
   /* Train */
   .train-wrap {
     position: absolute;
-    bottom: 18%;
+    bottom: 16%;
     left: 50%;
     display: flex;
     align-items: flex-end;
@@ -239,7 +312,7 @@
     z-index: 3;
     will-change: transform;
     transform: translateX(-50%);
-    transition: transform 1.35s cubic-bezier(0.45, 0.05, 0.2, 1);
+    transition: transform 1.55s cubic-bezier(0.4, 0.05, 0.15, 1);
   }
 
   .train-wrap.entering {
@@ -248,11 +321,24 @@
   }
 
   .train-wrap.at-station {
-    transform: translateX(-50%);
+    transform: translateX(-42%);
   }
 
   .train-wrap.leaving {
-    transform: translateX(calc(-50% + 110vw));
+    transform: translateX(calc(-50% + 120vw));
+    transition: transform 1.7s cubic-bezier(0.35, 0.05, 0.25, 1);
+  }
+
+  .train-wrap.shake-soft {
+    animation: softShake 0.45s ease;
+  }
+
+  @keyframes softShake {
+    0%, 100% { transform: translateX(-42%); }
+    20% { transform: translateX(calc(-42% - 6px)); }
+    40% { transform: translateX(calc(-42% + 6px)); }
+    60% { transform: translateX(calc(-42% - 4px)); }
+    80% { transform: translateX(calc(-42% + 3px)); }
   }
 
   .engine, .cargo-car {
@@ -262,38 +348,64 @@
 
   .engine svg {
     display: block;
-    width: clamp(96px, 23vw, 138px);
+    width: clamp(90px, 22vw, 130px);
     height: auto;
   }
 
   .cargo-car svg {
     display: block;
-    width: clamp(108px, 26vw, 158px);
+    width: clamp(112px, 28vw, 168px);
     height: auto;
+  }
+
+  .cargo-drop {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 10%;
+    bottom: 30%;
+    border-radius: 10px;
+    z-index: 4;
+    transition: box-shadow 0.15s, background 0.15s;
+  }
+
+  .cargo-drop.drag-over {
+    background: rgba(129, 199, 132, 0.35);
+    box-shadow: inset 0 0 0 3px rgba(76, 175, 80, 0.7);
   }
 
   .cargo-apples {
     position: absolute;
-    left: 16%;
-    right: 16%;
-    top: 16%;
-    bottom: 36%;
+    left: 14%;
+    right: 14%;
+    top: 14%;
+    bottom: 34%;
     display: flex;
     flex-wrap: wrap;
     align-content: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
+    z-index: 5;
     pointer-events: none;
   }
 
   .apple {
-    width: clamp(24px, 5.5vw, 34px);
-    height: clamp(24px, 5.5vw, 34px);
+    width: clamp(26px, 6vw, 36px);
+    height: clamp(26px, 6vw, 36px);
     border-radius: 50% 50% 45% 45%;
     background: radial-gradient(circle at 35% 30%, #ff8a80, #e53935 60%, #c62828);
     position: relative;
     animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.12);
+    touch-action: none;
+    cursor: grab;
+    pointer-events: auto;
+  }
+
+  .apple.pile-apple {
+    width: clamp(20px, 4.5vw, 28px);
+    height: clamp(20px, 4.5vw, 28px);
+    pointer-events: none;
   }
 
   .apple::before {
@@ -322,6 +434,29 @@
 
   .apple.pop-out {
     animation: popOut 0.2s ease-in both;
+    pointer-events: none;
+  }
+
+  .apple.wiggle {
+    animation: appleWiggle 0.5s ease;
+  }
+
+  @keyframes appleWiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+    75% { transform: rotate(-6deg); }
+  }
+
+  .apple.dragging {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    margin: 0;
+    animation: none;
+    transform: scale(1.15);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25), inset -3px -3px 0 rgba(0,0,0,0.12);
+    cursor: grabbing;
   }
 
   @keyframes popIn {
@@ -355,7 +490,7 @@
 
   .wheel { transform-box: fill-box; transform-origin: center; }
   .train-wrap.chugging .wheel {
-    animation: spin 0.35s linear infinite;
+    animation: spin 0.32s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -366,11 +501,11 @@
     border: 4px solid var(--panel-border);
     border-radius: var(--radius);
     box-shadow: var(--soft-shadow);
-    padding: 12px 16px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    gap: 8px;
+    gap: 6px;
   }
 
   .target-block, .count-block {
@@ -379,18 +514,21 @@
   }
 
   .label {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     color: #8a7564;
-    margin-bottom: 2px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
   }
 
   .big-num {
-    font-size: clamp(3.6rem, 15vw, 5.8rem);
+    font-size: clamp(3.8rem, 16vw, 6.2rem);
     font-weight: 900;
-    line-height: 1;
+    line-height: 0.95;
     color: var(--accent);
     text-shadow: 0 4px 0 rgba(232, 74, 74, 0.18);
   }
@@ -404,7 +542,7 @@
     font-size: clamp(2rem, 8vw, 3rem);
     font-weight: 900;
     color: #b0bec5;
-    padding-top: 20px;
+    padding-top: 18px;
   }
 
   .match-glow .count-block .big-num {
@@ -433,7 +571,7 @@
     border-radius: 24px;
     font-family: inherit;
     font-weight: 900;
-    font-size: clamp(1.15rem, 4vw, 1.55rem);
+    font-size: clamp(1.1rem, 3.8vw, 1.45rem);
     color: #fff;
     cursor: pointer;
     display: flex;
@@ -441,7 +579,7 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    min-height: 92px;
+    min-height: 88px;
     padding: 12px;
     transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s;
     touch-action: manipulation;
@@ -497,7 +635,7 @@
     z-index: 10;
     opacity: 0;
     transition: opacity 0.25s;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.1);
   }
 
   .overlay.show { opacity: 1; }
@@ -505,7 +643,7 @@
   .celebrate-card {
     background: #fff;
     border-radius: 32px;
-    padding: 22px 34px;
+    padding: 20px 30px;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
     text-align: center;
     transform: scale(0.55);
@@ -516,12 +654,12 @@
   .overlay.show .celebrate-card { transform: scale(1); }
 
   .celebrate-card .stars {
-    font-size: 2.3rem;
+    font-size: 2.4rem;
     letter-spacing: 6px;
   }
 
   .celebrate-card .msg {
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-size: clamp(1.7rem, 6vw, 2.3rem);
     font-weight: 900;
     color: var(--go);
     margin-top: 4px;
@@ -529,7 +667,7 @@
 
   .toast {
     position: absolute;
-    bottom: 30%;
+    bottom: 32%;
     left: 50%;
     transform: translateX(-50%) translateY(16px);
     background: #fff8e7;
@@ -537,7 +675,7 @@
     border-radius: 999px;
     padding: 10px 22px;
     font-weight: 900;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: #c47a10;
     box-shadow: var(--soft-shadow);
     opacity: 0;
@@ -565,25 +703,103 @@
   }
 
   .confetti.go {
-    animation: confettiFly 1.05s ease-out forwards;
+    animation: confettiFly 1.15s ease-out forwards;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff59d;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  .sparkle.go {
+    animation: sparkleFly 0.9s ease-out forwards;
   }
 
   @keyframes confettiFly {
-    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(360deg); }
+    0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(420deg) scale(0.6); }
   }
 
+  @keyframes sparkleFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+    40% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1.3); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 20px)) scale(0.2); }
+  }
+
+  /* Settings popover */
+  .settings {
+    position: absolute;
+    top: 58px;
+    right: 14px;
+    background: var(--panel);
+    border: 3px solid var(--panel-border);
+    border-radius: 18px;
+    padding: 12px 14px;
+    box-shadow: var(--soft-shadow);
+    z-index: 20;
+    display: none;
+    min-width: 160px;
+  }
+
+  .settings.show { display: block; }
+
+  .settings .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .toggle {
+    appearance: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: #cfd8dc;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .toggle.on { background: var(--go); }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  .toggle.on::after { transform: translateX(20px); }
+
   @media (max-height: 640px) {
-    .app { padding: 8px 12px 12px; gap: 8px; }
-    .btn { min-height: 74px; }
-    .big-num { font-size: clamp(2.8rem, 12vw, 4rem); }
-    .target-panel { padding: 8px 12px; }
-    .scene { min-height: 150px; }
+    .app { padding: 6px 10px 10px; gap: 6px; }
+    .btn { min-height: 72px; }
+    .big-num { font-size: clamp(2.8rem, 12vw, 4.2rem); }
+    .target-panel { padding: 6px 10px; }
+    .scene { min-height: 160px; }
+    .icon-btn { width: 40px; height: 40px; }
   }
 
   @media (min-width: 700px) {
     .controls { gap: 18px; }
-    .btn { min-height: 104px; border-radius: 28px; }
+    .btn { min-height: 100px; border-radius: 28px; }
   }
 </style>
 </head>
@@ -594,10 +810,21 @@
         <span class="icon" aria-hidden="true">🚉</span>
         <span id="stops">0</span>
       </div>
-      <div class="title">🚂 Train Math</div>
-      <div class="badge" aria-hidden="true" style="visibility:hidden">
-        <span class="icon">🚉</span>
-        <span>0</span>
+      <div class="title-mini" aria-hidden="true">🚂</div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnVoice" aria-label="Voice on" title="Voice">🔊</button>
+        <button type="button" class="icon-btn" id="btnGear" aria-label="Settings" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <div class="settings" id="settings" role="dialog" aria-label="Sound settings">
+      <div class="row">
+        <span>🔊 Voice</span>
+        <button type="button" class="toggle on" id="togVoice" aria-label="Toggle voice"></button>
+      </div>
+      <div class="row">
+        <span>🎵 Sounds</span>
+        <button type="button" class="toggle on" id="togSound" aria-label="Toggle sounds"></button>
       </div>
     </div>
 
@@ -606,10 +833,21 @@
       <div class="cloud c1" aria-hidden="true"></div>
       <div class="cloud c2" aria-hidden="true"></div>
       <div class="hills" aria-hidden="true"></div>
-      <div class="station-sign">STOP</div>
+      <div class="station-sign">⭐</div>
       <div class="station-pole" aria-hidden="true"></div>
       <div class="platform" aria-hidden="true"></div>
       <div class="tracks" aria-hidden="true"></div>
+
+      <div class="basket hint" id="basket" aria-label="Apple basket. Tap or drag an apple into the train.">
+        <svg class="basket-bowl" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="50" cy="28" rx="38" ry="10" fill="#a1887f"/>
+          <path d="M12 28 Q10 70 50 74 Q90 70 88 28" fill="#8d6e63"/>
+          <path d="M18 30 Q20 62 50 66 Q80 62 82 30" fill="#bcaaa4" opacity="0.45"/>
+          <ellipse cx="50" cy="28" rx="36" ry="8" fill="#6d4c41"/>
+          <path d="M30 18 Q50 8 70 18" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="basket-apples" id="basketApples" aria-hidden="true"></div>
+      </div>
 
       <div class="train-wrap entering" id="train" aria-hidden="true">
         <div class="cargo-car" id="cargoCar">
@@ -628,6 +866,7 @@
               <circle cx="120" cy="90" r="7" fill="#90a4ae"/>
             </g>
           </svg>
+          <div class="cargo-drop" id="cargoDrop"></div>
           <div class="cargo-apples" id="cargoApples"></div>
         </div>
 
@@ -664,23 +903,23 @@
         </div>
       </div>
 
-      <div class="toast" id="toast">Again! 🍎</div>
+      <div class="toast" id="toast">Again 🍎</div>
       <div class="overlay" id="overlay">
         <div class="celebrate-card">
           <div class="stars">⭐ 🎉 ⭐</div>
-          <div class="msg" id="celebrateMsg">Yay!</div>
+          <div class="msg" id="celebrateMsg">Yes!</div>
         </div>
       </div>
     </div>
 
     <div class="target-panel" id="panel">
       <div class="target-block">
-        <div class="label">Need</div>
+        <div class="label"><span aria-hidden="true">🎯</span></div>
         <div class="big-num" id="targetNum" aria-live="polite">3</div>
       </div>
       <div class="equals" aria-hidden="true">=</div>
       <div class="count-block">
-        <div class="label">Have</div>
+        <div class="label"><span aria-hidden="true">🍎</span></div>
         <div class="big-num" id="countNum" aria-live="polite">0</div>
       </div>
     </div>
@@ -696,7 +935,7 @@
       </button>
       <button type="button" class="btn btn-go" id="btnGo" aria-label="Go">
         <span class="emoji" aria-hidden="true">🚂</span>
-        <span>Go!</span>
+        <span>Go</span>
       </button>
     </div>
   </div>
@@ -709,9 +948,15 @@
   var MIN_TARGET = 1;
   var MAX_TARGET = 5;
 
+  var WORDS = ["zero", "one", "two", "three", "four", "five"];
+
   var els = {
     train: document.getElementById("train"),
     cargo: document.getElementById("cargoApples"),
+    cargoDrop: document.getElementById("cargoDrop"),
+    cargoCar: document.getElementById("cargoCar"),
+    basket: document.getElementById("basket"),
+    basketApples: document.getElementById("basketApples"),
     target: document.getElementById("targetNum"),
     count: document.getElementById("countNum"),
     stops: document.getElementById("stops"),
@@ -722,14 +967,25 @@
     btnPlus: document.getElementById("btnPlus"),
     btnMinus: document.getElementById("btnMinus"),
     btnGo: document.getElementById("btnGo"),
-    scene: document.getElementById("scene")
+    btnVoice: document.getElementById("btnVoice"),
+    btnGear: document.getElementById("btnGear"),
+    settings: document.getElementById("settings"),
+    togVoice: document.getElementById("togVoice"),
+    togSound: document.getElementById("togSound"),
+    scene: document.getElementById("scene"),
+    app: document.getElementById("app")
   };
 
   var target = 1;
   var count = 0;
   var stops = 0;
   var busy = false;
+  var voiceOn = true;
+  var soundOn = true;
   var audioCtx = null;
+  var ambientNodes = null;
+  var dragState = null;
+  var ghost = null;
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -745,7 +1001,7 @@
   }
 
   function beep(freq, dur, type, vol, when) {
-    if (!audioCtx) return;
+    if (!soundOn || !audioCtx) return;
     var t0 = audioCtx.currentTime + (when || 0);
     var osc = audioCtx.createOscillator();
     var gain = audioCtx.createGain();
@@ -772,26 +1028,136 @@
 
   function playSuccess() {
     ensureAudio();
-    beep(523.25, 0.12, "sine", 0.075, 0);
-    beep(659.25, 0.12, "sine", 0.075, 0.11);
-    beep(783.99, 0.22, "sine", 0.085, 0.22);
+    beep(523.25, 0.12, "sine", 0.08, 0);
+    beep(659.25, 0.12, "sine", 0.08, 0.11);
+    beep(783.99, 0.18, "sine", 0.09, 0.22);
+    beep(1046.5, 0.28, "sine", 0.07, 0.38);
+  }
+
+  function playWhistle() {
+    ensureAudio();
+    if (!soundOn || !audioCtx) return;
+    var t0 = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator();
+    var osc2 = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc2.type = "triangle";
+    osc.frequency.setValueAtTime(880, t0);
+    osc.frequency.linearRampToValueAtTime(660, t0 + 0.35);
+    osc2.frequency.setValueAtTime(1320, t0);
+    osc2.frequency.linearRampToValueAtTime(990, t0 + 0.35);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.04);
+    gain.gain.setValueAtTime(0.08, t0 + 0.18);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+    osc.connect(gain);
+    osc2.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t0);
+    osc2.start(t0);
+    osc.stop(t0 + 0.48);
+    osc2.stop(t0 + 0.48);
   }
 
   function playTryAgain() {
     ensureAudio();
-    beep(290, 0.12, "sine", 0.045, 0);
-    beep(250, 0.16, "sine", 0.045, 0.13);
+    beep(340, 0.14, "sine", 0.04, 0);
+    beep(300, 0.18, "sine", 0.035, 0.14);
   }
 
   function playChug() {
     ensureAudio();
-    for (var i = 0; i < 4; i++) {
-      beep(110 + i * 10, 0.07, "square", 0.025, i * 0.13);
+    for (var i = 0; i < 6; i++) {
+      beep(100 + i * 8, 0.06, "square", 0.022, i * 0.12);
     }
+  }
+
+  function startAmbient() {
+    if (!soundOn || !audioCtx || ambientNodes) return;
+    try {
+      var osc = audioCtx.createOscillator();
+      var lfo = audioCtx.createOscillator();
+      var lfoGain = audioCtx.createGain();
+      var gain = audioCtx.createGain();
+      var filter = audioCtx.createBiquadFilter();
+      osc.type = "triangle";
+      osc.frequency.value = 72;
+      lfo.type = "sine";
+      lfo.frequency.value = 2.2;
+      lfoGain.gain.value = 18;
+      filter.type = "lowpass";
+      filter.frequency.value = 180;
+      gain.gain.value = 0.012;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      lfo.start();
+      ambientNodes = { osc: osc, lfo: lfo, gain: gain };
+    } catch (e) {
+      ambientNodes = null;
+    }
+  }
+
+  function stopAmbient() {
+    if (!ambientNodes) return;
+    try {
+      ambientNodes.osc.stop();
+      ambientNodes.lfo.stop();
+    } catch (e) {}
+    ambientNodes = null;
+  }
+
+  function syncAmbient() {
+    if (soundOn && !busy) {
+      ensureAudio();
+      startAmbient();
+    } else {
+      stopAmbient();
+    }
+  }
+
+  function speak(text) {
+    if (!voiceOn) return;
+    try {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      u.pitch = 1.15;
+      u.volume = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function speakCount(n) {
+    if (n >= 0 && n < WORDS.length) speak(WORDS[n]);
+  }
+
+  function speakNeed(n) {
+    if (n >= 1 && n < WORDS.length) speak("We need " + WORDS[n]);
+  }
+
+  function speakYes(n) {
+    if (n >= 1 && n < WORDS.length) speak("Yes! " + WORDS[n] + "!");
   }
 
   function randTarget() {
     return MIN_TARGET + Math.floor(Math.random() * (MAX_TARGET - MIN_TARGET + 1));
+  }
+
+  function updateVoiceBtn() {
+    els.btnVoice.textContent = voiceOn ? "🔊" : "🔇";
+    els.btnVoice.classList.toggle("off", !voiceOn);
+    els.btnVoice.setAttribute("aria-label", voiceOn ? "Voice on" : "Voice off");
+    els.togVoice.classList.toggle("on", voiceOn);
+  }
+
+  function updateSoundTog() {
+    els.togSound.classList.toggle("on", soundOn);
   }
 
   function updateUI() {
@@ -803,21 +1169,48 @@
     els.btnMinus.disabled = busy || count <= 0;
     els.btnPlus.disabled = busy || count >= MAX_APPLES;
     els.btnGo.disabled = busy;
+    els.basket.classList.toggle("hint", !busy && count < MAX_APPLES);
+    renderBasket();
+  }
+
+  function makeAppleEl(extraClass) {
+    var a = document.createElement("div");
+    a.className = "apple" + (extraClass ? " " + extraClass : "");
+    a.setAttribute("aria-hidden", "true");
+    return a;
+  }
+
+  function renderBasket() {
+    var need = Math.max(0, MAX_APPLES - count);
+    var current = els.basketApples.children.length;
+    var i;
+    while (current > need) {
+      els.basketApples.removeChild(els.basketApples.lastChild);
+      current--;
+    }
+    while (current < need) {
+      els.basketApples.appendChild(makeAppleEl("pile-apple"));
+      current++;
+    }
+  }
+
+  function bindCargoApple(el) {
+    el.addEventListener("pointerdown", onCargoAppleDown);
   }
 
   function renderApples() {
-    var current = els.cargo.children.length;
+    var current = els.cargo.querySelectorAll(".apple:not(.pop-out)").length;
     var i, node, a;
     if (count > current) {
       for (i = current; i < count; i++) {
-        a = document.createElement("div");
-        a.className = "apple";
-        a.setAttribute("aria-hidden", "true");
+        a = makeAppleEl();
+        bindCargoApple(a);
         els.cargo.appendChild(a);
       }
     } else if (count < current) {
-      for (i = current - 1; i >= count; i--) {
-        node = els.cargo.children[i];
+      var kids = els.cargo.querySelectorAll(".apple:not(.pop-out)");
+      for (i = kids.length - 1; i >= count; i--) {
+        node = kids[i];
         node.classList.add("pop-out");
         (function (n) {
           setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 200);
@@ -835,34 +1228,59 @@
     setTimeout(function () { els.toast.classList.remove("show"); }, 1400);
   }
 
-  function spawnConfetti() {
-    var colors = ["#ff6b6b", "#ffe066", "#4caf50", "#5dade2", "#ffb347", "#ce93d8"];
-    for (var i = 0; i < 18; i++) {
-      var c = document.createElement("div");
+  function spawnParty() {
+    var colors = ["#ff6b6b", "#ffe066", "#4caf50", "#5dade2", "#ffb347", "#ce93d8", "#fff"];
+    var i, c, angle, dist;
+    for (i = 0; i < 26; i++) {
+      c = document.createElement("div");
       c.className = "confetti";
-      var angle = (Math.PI * 2 * i) / 18;
-      var dist = 80 + Math.random() * 120;
+      angle = (Math.PI * 2 * i) / 26 + Math.random() * 0.3;
+      dist = 90 + Math.random() * 140;
       c.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-      c.style.setProperty("--dy", (Math.sin(angle) * dist - 40) + "px");
+      c.style.setProperty("--dy", (Math.sin(angle) * dist - 50) + "px");
       c.style.background = colors[i % colors.length];
-      c.style.left = (40 + Math.random() * 20) + "%";
-      c.style.top = (35 + Math.random() * 20) + "%";
+      c.style.left = (38 + Math.random() * 24) + "%";
+      c.style.top = (30 + Math.random() * 24) + "%";
+      if (i % 3 === 0) {
+        c.style.borderRadius = "50%";
+        c.style.width = "9px";
+        c.style.height = "9px";
+      }
       els.scene.appendChild(c);
-      requestAnimationFrame(function (el) {
+      requestAnimationFrame((function (el) {
         return function () { el.classList.add("go"); };
-      }(c));
+      })(c));
       (function (el) {
-        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1300);
+      })(c);
+    }
+    for (i = 0; i < 10; i++) {
+      c = document.createElement("div");
+      c.className = "sparkle";
+      angle = Math.random() * Math.PI * 2;
+      dist = 40 + Math.random() * 90;
+      c.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      c.style.setProperty("--dy", (Math.sin(angle) * dist - 30) + "px");
+      c.style.left = (42 + Math.random() * 16) + "%";
+      c.style.top = (34 + Math.random() * 16) + "%";
+      els.scene.appendChild(c);
+      requestAnimationFrame((function (el) {
+        return function () { el.classList.add("go"); };
+      })(c));
+      (function (el) {
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1000);
       })(c);
     }
   }
 
   function celebrate() {
-    var msgs = ["Yay!", "Wow!", "Yes!", "Great!", "Choo!"];
+    var msgs = ["Yes!", "Yay!", "Wow!", "⭐", "Choo!"];
     els.celebrateMsg.textContent = msgs[Math.floor(Math.random() * msgs.length)];
     els.overlay.classList.add("show");
-    spawnConfetti();
+    spawnParty();
+    playWhistle();
     playSuccess();
+    speakYes(target);
   }
 
   function hideCelebrate() {
@@ -873,8 +1291,24 @@
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
+  function softShakeMiss() {
+    els.train.classList.remove("shake-soft");
+    void els.train.offsetWidth;
+    els.train.classList.add("shake-soft");
+    var kids = els.cargo.querySelectorAll(".apple:not(.pop-out)");
+    for (var i = 0; i < kids.length; i++) {
+      kids[i].classList.remove("wiggle");
+      void kids[i].offsetWidth;
+      kids[i].classList.add("wiggle");
+    }
+    setTimeout(function () {
+      els.train.classList.remove("shake-soft");
+      for (var j = 0; j < kids.length; j++) kids[j].classList.remove("wiggle");
+    }, 550);
+  }
+
   async function arriveTrain() {
-    els.train.classList.remove("leaving", "at-station", "chugging");
+    els.train.classList.remove("leaving", "at-station", "chugging", "shake-soft");
     els.train.classList.add("entering");
     void els.train.offsetWidth;
     els.train.classList.remove("entering");
@@ -883,21 +1317,24 @@
     requestAnimationFrame(function () {
       els.train.classList.add("at-station");
     });
-    await wait(1400);
+    await wait(1550);
     els.train.classList.remove("chugging");
   }
 
   async function leaveTrain() {
     els.train.classList.add("chugging");
+    playWhistle();
     playChug();
+    await wait(180);
     els.train.classList.remove("at-station");
     els.train.classList.add("leaving");
-    await wait(1350);
+    await wait(1650);
     els.train.classList.remove("chugging", "leaving");
   }
 
   async function startRound(first) {
     busy = true;
+    stopAmbient();
     updateUI();
     hideCelebrate();
     target = randTarget();
@@ -912,53 +1349,195 @@
     await arriveTrain();
     busy = false;
     updateUI();
+    speakNeed(target);
+    syncAmbient();
   }
 
-  function addApple() {
-    if (busy || count >= MAX_APPLES) return;
+  function addApple(opts) {
+    opts = opts || {};
+    if (busy || count >= MAX_APPLES) return false;
     ensureAudio();
     count += 1;
     renderApples();
     updateUI();
-    playAdd();
+    if (!opts.silentSound) playAdd();
+    if (!opts.silentVoice) speakCount(count);
+    els.basket.classList.add("pulse");
+    setTimeout(function () { els.basket.classList.remove("pulse"); }, 350);
+    return true;
   }
 
-  function removeApple() {
-    if (busy || count <= 0) return;
+  function removeApple(opts) {
+    opts = opts || {};
+    if (busy || count <= 0) return false;
     ensureAudio();
     count -= 1;
     renderApples();
     updateUI();
-    playRemove();
+    if (!opts.silentSound) playRemove();
+    if (!opts.silentVoice && count > 0) speakCount(count);
+    return true;
   }
 
   async function checkGo() {
     if (busy) return;
     ensureAudio();
     busy = true;
+    stopAmbient();
     updateUI();
 
     if (count === target) {
       stops += 1;
       els.stops.textContent = String(stops);
       celebrate();
-      await wait(1600);
+      await wait(1900);
       hideCelebrate();
       await startRound(false);
     } else {
       playTryAgain();
+      softShakeMiss();
       showToast();
-      while (count > 0) {
-        count -= 1;
-        renderApples();
-        updateUI();
-        await wait(170);
-      }
-      await wait(350);
+      speak("Try again");
+      await wait(900);
       busy = false;
       updateUI();
+      syncAmbient();
     }
   }
+
+  /* ---- Drag & drop (pointer events) ---- */
+
+  function pointInRect(x, y, rect) {
+    return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  }
+
+  function createGhost(x, y) {
+    ghost = makeAppleEl("dragging");
+    ghost.style.width = "36px";
+    ghost.style.height = "36px";
+    ghost.style.left = (x - 18) + "px";
+    ghost.style.top = (y - 18) + "px";
+    document.body.appendChild(ghost);
+  }
+
+  function moveGhost(x, y) {
+    if (!ghost) return;
+    ghost.style.left = (x - 18) + "px";
+    ghost.style.top = (y - 18) + "px";
+  }
+
+  function destroyGhost() {
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    ghost = null;
+    els.cargoDrop.classList.remove("drag-over");
+    els.basket.classList.remove("drag-over");
+  }
+
+  function onBasketPointerDown(e) {
+    if (busy || count >= MAX_APPLES) return;
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    ensureAudio();
+    try { els.basket.setPointerCapture(e.pointerId); } catch (err) {}
+    dragState = {
+      from: "basket",
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      moved: false
+    };
+    createGhost(e.clientX, e.clientY);
+  }
+
+  function onCargoAppleDown(e) {
+    if (busy || count <= 0) return;
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    ensureAudio();
+    var apple = e.currentTarget;
+    try { apple.setPointerCapture(e.pointerId); } catch (err) {}
+    dragState = {
+      from: "cargo",
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      moved: false,
+      apple: apple
+    };
+    apple.style.opacity = "0.35";
+    createGhost(e.clientX, e.clientY);
+  }
+
+  function onPointerMove(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+    var dx = e.clientX - dragState.startX;
+    var dy = e.clientY - dragState.startY;
+    if (!dragState.moved && (dx * dx + dy * dy) > 36) dragState.moved = true;
+    moveGhost(e.clientX, e.clientY);
+
+    var dropRect = els.cargoDrop.getBoundingClientRect();
+    var basketRect = els.basket.getBoundingClientRect();
+    if (dragState.from === "basket") {
+      els.cargoDrop.classList.toggle("drag-over", pointInRect(e.clientX, e.clientY, dropRect));
+    } else {
+      els.basket.style.outline = pointInRect(e.clientX, e.clientY, basketRect)
+        ? "3px solid rgba(76,175,80,0.7)" : "";
+      els.basket.style.outlineOffset = "4px";
+      els.basket.style.borderRadius = "12px";
+    }
+  }
+
+  function onPointerUp(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+    var from = dragState.from;
+    var moved = dragState.moved;
+    var apple = dragState.apple;
+    var x = e.clientX;
+    var y = e.clientY;
+    dragState = null;
+
+    if (apple) apple.style.opacity = "";
+    els.basket.style.outline = "";
+    destroyGhost();
+
+    var dropRect = els.cargoDrop.getBoundingClientRect();
+    var basketRect = els.basket.getBoundingClientRect();
+
+    if (from === "basket") {
+      if (moved) {
+        if (pointInRect(x, y, dropRect)) {
+          addApple();
+        }
+      } else {
+        // tap on basket = add one
+        addApple();
+      }
+    } else if (from === "cargo") {
+      if (moved && !pointInRect(x, y, dropRect)) {
+        // dragged out of the freight car (to basket or anywhere outside)
+        removeApple();
+      }
+      // tap on cargo apple does nothing special (use Out button)
+    }
+  }
+
+  function onPointerCancel(e) {
+    if (!dragState || e.pointerId !== dragState.pointerId) return;
+    if (dragState.apple) dragState.apple.style.opacity = "";
+    els.basket.style.outline = "";
+    dragState = null;
+    destroyGhost();
+  }
+
+  els.basket.addEventListener("pointerdown", onBasketPointerDown);
+  window.addEventListener("pointermove", onPointerMove, { passive: false });
+  window.addEventListener("pointerup", onPointerUp, { passive: false });
+  window.addEventListener("pointercancel", onPointerCancel);
+
+  /* ---- Buttons ---- */
 
   function bindPress(el, fn) {
     el.addEventListener("pointerup", function (e) {
@@ -974,14 +1553,64 @@
     });
   }
 
-  bindPress(els.btnPlus, addApple);
-  bindPress(els.btnMinus, removeApple);
+  bindPress(els.btnPlus, function () { addApple(); });
+  bindPress(els.btnMinus, function () { removeApple(); });
   bindPress(els.btnGo, checkGo);
 
   ["btnPlus", "btnMinus", "btnGo"].forEach(function (id) {
     els[id].addEventListener("touchend", function (e) { e.preventDefault(); }, { passive: false });
   });
 
+  els.btnVoice.addEventListener("click", function () {
+    voiceOn = !voiceOn;
+    updateVoiceBtn();
+    if (!voiceOn && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (voiceOn) speak("Voice on");
+  });
+
+  els.btnGear.addEventListener("click", function (e) {
+    e.stopPropagation();
+    els.settings.classList.toggle("show");
+  });
+
+  els.togVoice.addEventListener("click", function () {
+    voiceOn = !voiceOn;
+    updateVoiceBtn();
+    if (!voiceOn && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  });
+
+  els.togSound.addEventListener("click", function () {
+    soundOn = !soundOn;
+    updateSoundTog();
+    if (soundOn) {
+      ensureAudio();
+      syncAmbient();
+      playAdd();
+    } else {
+      stopAmbient();
+    }
+  });
+
+  document.addEventListener("pointerdown", function (e) {
+    if (!els.settings.classList.contains("show")) return;
+    if (els.settings.contains(e.target) || els.btnGear.contains(e.target)) return;
+    els.settings.classList.remove("show");
+  });
+
+  // Unlock audio / speech on first interaction
+  function unlock() {
+    ensureAudio();
+    syncAmbient();
+    document.removeEventListener("pointerdown", unlock);
+  }
+  document.addEventListener("pointerdown", unlock);
+
+  updateVoiceBtn();
+  updateSoundTog();
   startRound(true);
 })();
 </script>
